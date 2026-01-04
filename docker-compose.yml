@@ -1,0 +1,40 @@
+version: '3.8'
+services:
+  auth:
+    build: ./backend/auth
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/auth/:/app/:rw
+    environment:
+      - JWT_SECRET=dev-secret
+      - ACCESS_TOKEN_EXPIRES_MINUTES=60
+    command: uvicorn backend.auth.app:app --host 0.0.0.0 --port 8000 --reload
+  accounts:
+    build: ./backend/accounts
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./backend/accounts/:/app/:rw
+    command: uvicorn app:app --host 0.0.0.0 --port 8001 --reload
+  transactions:
+    build: ./backend/transactions
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./backend/transactions/:/app/:rw
+    command: uvicorn app:app --host 0.0.0.0 --port 8002 --reload
+  imports:
+    build: ./backend/imports
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./backend/imports/:/app/:rw
+    command: uvicorn app:app --host 0.0.0.0 --port 8003 --reload
+  reports:
+    build: ./backend/reports
+    ports:
+      - "8004:8004"
+    volumes:
+      - ./backend/reports/:/app/:rw
+    command: uvicorn app:app --host 0.0.0.0 --port 8004 --reload
